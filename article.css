@@ -1,0 +1,229 @@
+body {
+  margin: 0;
+  font-family: 'Pretendard Variable', sans-serif;
+  color: white;
+  background-attachment: fixed;
+}
+
+/* 네비게이션 */
+.gnb {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+  z-index: 10;
+}
+
+.gnb ul {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+}
+
+.gnb a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: color 0.3s;
+  padding-bottom: 4px; /* 밑줄 여백 확보 */
+}
+
+/* 밑줄 효과용 가상요소 */
+.gnb a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+
+/* hover & active 상태 */
+.gnb a:hover::after,
+.gnb a.active::after {
+  width: 100%;
+}
+
+.gnb a:hover,
+.gnb a.active {
+  color: #ffffff;
+}
+
+/* ===== Page container (1200px 고정 폭) ===== */
+.page{
+  max-width:1200px;
+  margin:0 auto;
+  padding:160px 24px 200px; /* 고정 네비 높이 보정 */
+  background:#fff;
+  color:#111; /* body 기본 색이 white라서 여기서 덮어씀 */
+}
+
+/* ===== 상단 인트로: 좌 타이틀 / 우 한줄 ===== */
+.intro{
+  display:grid;
+  grid-template-columns:1fr 2fr; /* 좌:제목, 우:한줄 */
+  align-items:end;
+  gap:24px;
+  margin-bottom:40px;
+}
+
+.intro-title{
+  font-size:24px;
+  font-weight:700;
+  margin:0;
+  color:#111;
+}
+
+.intro-lede{
+  margin:0;
+  text-align:right;
+  line-height:1.7;
+  color:#333;
+}
+
+/* ===== 실무 진행 경험 섹션 ===== */
+.section01 {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 40px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: #111;
+}
+
+/* 리스트 영역 */
+.article-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #000;
+}
+
+.article-list li {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #000;
+  text-decoration: none;
+  color: inherit;
+}
+
+.article-list li:last-child .row {
+  border-bottom: none;
+}
+
+.row-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.arrow {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.row:hover .arrow {
+  transform: translateX(4px);
+}
+
+.section02 {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+.section03 {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+.section04 {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-top: 60px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 80px 0;
+}
+
+.footer-inner {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-left p {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.footer-left .copy {
+  margin-top: 60px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* 오른쪽 네비 */
+.footer-right ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-right a {
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  transition: color 0.3s;
+  padding-bottom: 4px;
+}
+
+/* hover/active 밑줄 효과 (GNB 동일) */
+.footer-right a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #fff;
+  transition: width 0.3s ease;
+}
+
+.footer-right a:hover::after,
+.footer-right a.active::after {
+  width: 100%;
+}
+
+/* hover 시 색 유지 */
+.footer-right a:hover,
+.footer-right a.active {
+  color: #fff;
+}

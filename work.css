@@ -1,0 +1,436 @@
+body {
+  margin: 0;
+  font-family: 'Pretendard Variable', sans-serif;
+  color: white;
+}
+/* 네비게이션 */
+.gnb {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: black;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+  z-index: 10;
+}
+
+.gnb ul {
+  list-style: none;
+  display: flex;
+  gap: 50px;
+  margin: 0;
+  padding: 0;
+}
+
+.gnb a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: color 0.3s;
+  padding-bottom: 4px; /* 밑줄 여백 확보 */
+}
+
+/* 밑줄 효과용 가상요소 */
+.gnb a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffffff;
+  transition: width 0.3s ease;
+}
+
+/* hover & active 상태 */
+.gnb a:hover::after,
+.gnb a.active::after {
+  width: 100%;
+}
+
+.gnb a:hover,
+.gnb a.active {
+  color: #ffffff;
+}
+
+/* ===== PROJECTS: 흰 배경 + 1200 그리드 ===== */
+.projects a {
+  color: inherit;              /* 글자색 부모 요소 따라감 */
+  text-decoration: none;       /* 밑줄 제거 */
+}
+
+.projects a:hover {
+  text-decoration: underline;  /* (선택) hover 시만 밑줄 */
+}
+
+.projects {
+  width: 100%;
+  background: #fff;     /* 흰 배경이 화면 전체 */
+  color: #111;
+}
+
+.projects-inner {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 160px 0 80px; /* 상/하 여백은 취향대로 */
+}
+
+.projects-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+
+/* 1200 컨테이너에서 2열 = 590px + 590px + 20px 간격 */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 590px 590px;
+  column-gap: 20px;
+  row-gap: 64px;
+}
+
+/* 고정 크기 썸네일 */
+.project-thumb {
+  width: 590px;
+  height: 457px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  background: #f2f2f2;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 이미지를 영역에 꽉 채우기 */
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 필요하면 contain으로 변경 */
+  display: block;
+}
+
+.project-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* top, right, bottom, left 0 */
+  background: rgba(0, 0, 0, 0); /* 기본은 투명 */
+  transition: background 0.3s ease;
+}
+
+.project-thumb:hover::after {
+  background: rgba(0, 0, 0, 0.4); /* hover 시 반투명 검은 오버레이 */
+}
+
+/* ===== SUB PROJECT SECTION ===== */
+.sub-projects {
+  width: 100%;
+  background: #fff;
+  color: #111;
+}
+
+.sub-inner {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.sub-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.sub-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sub-card {
+  width: 388px;
+}
+
+.sub-card a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 썸네일 */
+.sub-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sub-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* 오버레이 효과 */
+.sub-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+}
+
+.sub-card:hover .sub-thumb::after {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.sub-name {
+  font-size: 18px;
+  margin-top: 16px;
+  text-align: left;
+  color: #111;
+}
+
+/* ===== BX PROJECT SECTION ===== */
+.bx-projects {
+  width: 100%;
+  background: #fff;
+  color: #111;
+}
+
+.bx-inner {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 70px 0;
+}
+
+.bx-title-wrap {
+  display: flex;
+  justify-content: space-between; /* 제목 왼쪽, 설명 오른쪽 */
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.bx-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.bx-desc {
+  font-size: 15px;
+  color: #555;
+  white-space: nowrap; /* 줄바꿈 방지 */
+}
+
+
+.bx-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.bx-card {
+  width: 388px;
+}
+
+.bx-card a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 썸네일 */
+.bx-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.bx-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* 오버레이 효과 */
+.bx-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+}
+
+.bx-card:hover .bx-thumb::after {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.bx-name {
+  font-size: 18px;
+  margin-top: 16px;
+  text-align: left;
+  color: #111;
+}
+
+
+/* ===== OTHER PROJECT SECTION ===== */
+.other-projects {
+  width: 100%;
+  background: #fff;
+  color: #111;
+  margin-bottom: 220px;
+}
+
+.other-inner {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.other-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+
+.other-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.other-card {
+  width: 388px;
+}
+
+.other-card a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 썸네일 */
+.other-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.other-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+/* 오버레이 효과 */
+.other-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.3s ease;
+}
+
+.other-card:hover .other-thumb::after {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.other-name {
+  font-size: 18px;
+  margin-top: 16px;
+  text-align: left;
+  color: #111;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 80px 0;
+}
+
+.footer-inner {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.footer-left p {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+.footer-left .copy {
+  margin-top: 60px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* 오른쪽 네비 */
+.footer-right ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-right a {
+  position: relative;
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  transition: color 0.3s;
+  padding-bottom: 4px;
+}
+
+/* hover/active 밑줄 효과 (GNB 동일) */
+.footer-right a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #fff;
+  transition: width 0.3s ease;
+}
+
+.footer-right a:hover::after,
+.footer-right a.active::after {
+  width: 100%;
+}
+
+/* hover 시 색 유지 */
+.footer-right a:hover,
+.footer-right a.active {
+  color: #fff;
+}
+
+/* ===== REVEAL ANIMATION (공통) ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance, 24px));
+  transition:
+    opacity var(--reveal-duration, .6s) var(--reveal-ease, ease),
+    transform var(--reveal-duration, .6s) var(--reveal-ease, ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
